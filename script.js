@@ -139,6 +139,7 @@ let kairiAlert = false;
 let ambientAudio = new Audio("assets/ambientacion.mp3");
 ambientAudio.loop = true;
 ambientAudio.volume = 0.25;
+let welcomeVideo;
 
 // Final
 let confetti = [];
@@ -542,6 +543,10 @@ function loadAssets() {
 function setup() {
   createCanvas(windowWidth, windowHeight);
   loadAssets();
+  welcomeVideo = createVideo("assets/avibienvenida.mp4");
+  welcomeVideo.hide();
+  welcomeVideo.volume(0);
+  welcomeVideo.elt.muted = true;
 
   pixelDensity(Math.min(2, window.devicePixelRatio || 1));
   computeScale();
@@ -631,6 +636,8 @@ function drawMain() {
     hand = drawDoors();
   } else if (scene === "hall") {
     hand = drawHall();
+  } else if (scene === "welcomeVideo") {
+    hand = drawWelcomeVideo();
   } else if (scene === "show") {
     hand = drawShow();
   } else if (scene === "finale") {
@@ -1040,14 +1047,31 @@ function drawDoors() {
 
     if (o > 2.7) {
       whiteA = 1;
-      goScene("hall");
+      goScene("welcomeVideo");
+      welcomeVideo.elt.currentTime = 0;
+      welcomeVideo.elt.play();
       doorsOpening = false;
     }
   }
 
   return !doorsOpening;
 }
+/* ---------- ESCENA VIDEO DE BIENVENIDA ---------- */
 
+function drawWelcomeVideo() {
+  background(0);
+
+  if (welcomeVideo && welcomeVideo.elt.readyState >= 2) {
+    image(welcomeVideo, 0, 0, LW, LH);
+  }
+
+  if (welcomeVideo && welcomeVideo.elt.ended) {
+    welcomeVideo.hide();
+    goScene("hall");
+  }
+
+  return false;
+}
 
 /* ---------- ESCENA 2: PASILLO ---------- */
 
@@ -1172,7 +1196,7 @@ function drawHall() {
   );
 
   txt(
-    "→ mira los pósters",
+    "→ mira los posters",
     330, 318,
     CALCULATOR, 14,
     [150, 170, 230],
