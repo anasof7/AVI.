@@ -1,5 +1,5 @@
 # AVI A.M — hace más frío
-bitacora assets/bitacora-web.avi.pdf
+bitacora:
 ## Sobre el proyecto
 
 AVI A.M — hace más frío es una experiencia web interactiva que busca acercar al público al universo musical y visual del artista AVI A.M.
